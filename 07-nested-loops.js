@@ -14,7 +14,25 @@
 // Use one loop for the rows and a nested loop (or repetition) for the columns.
 
 function rectangle(width, height) {
-  // TODO: replace this with your implementation
+    // Guard: a rectangle with no width or no height is empty.
+  if (width < 1 || height < 1) {
+    return "";
+  }
+
+  const rows = [];
+  // OUTER loop: one iteration per row.
+  for (let r = 0; r < height; r++) {
+    let row = "";
+    // INNER loop: build up this row one star at a time (the nested loop).
+    for (let c = 0; c < width; c++) {
+      row += "*";
+    }
+    rows.push(row);
+  }
+
+  // Join the rows with newlines. join() puts a separator *between* items only,
+  // so there is no trailing newline.
+  return rows.join("\n");
 }
 
 // --- Tests (do not edit) ---

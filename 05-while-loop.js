@@ -11,7 +11,22 @@
 // count how many times you can do that before reaching 0.
 
 function countDigits(n) {
-  // TODO: replace this with your implementation
+    // Work with the absolute value so a leading minus sign doesn't matter.
+  n = Math.abs(n);
+
+  // Special case: 0 has one digit, but the loop below would run zero times
+  // (0 is not > 0), so we would wrongly return 0. Guard it explicitly.
+  if (n === 0) {
+    return 1;
+  }
+
+  let count = 0;
+  // Chop the last digit off each pass (integer divide by 10) until nothing left.
+  while (n > 0) {
+    n = Math.floor(n / 10);
+    count++;
+  }
+  return count;
 }
 
 // --- Tests (do not edit) ---

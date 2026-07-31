@@ -7,7 +7,13 @@
 // Use a classic for loop: for (let i = 1; i <= n; i++) { ... }
 
 function sumTo(n) {
-  // TODO: replace this with your implementation
+    // Accumulator starts at 0 so that n < 1 (loop never runs) naturally returns 0.
+  let total = 0;
+  // Start at 1, keep going while i <= n, step up by 1 each pass.
+  for (let i = 1; i <= n; i++) {
+    total += i; // add the current number onto the running total
+  }
+  return total;
 }
 
 // --- Tests (do not edit) ---

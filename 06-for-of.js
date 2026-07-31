@@ -8,7 +8,17 @@
 // array or string of vowels plus .includes(char) makes the check easy.
 
 function countVowels(word) {
-  // TODO: replace this with your implementation
+  const vowels = "aeiou";
+  let count = 0;
+
+  // for...of hands us each character directly — no index bookkeeping needed.
+  for (const char of word) {
+    // .includes returns true when the character is one of the vowels.
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+  return count;
 }
 
 // --- Tests (do not edit) ---

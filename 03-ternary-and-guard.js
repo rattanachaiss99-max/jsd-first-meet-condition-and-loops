@@ -11,7 +11,16 @@
 //      a / b. Express this decision as a single ternary expression.
 
 function safeDivide(a, b) {
-  // TODO: replace this with your implementation
+    // GUARD CLAUSE: reject bad inputs up front and return early. typeof catches
+  // strings/null/undefined; Number.isNaN(NaN) would also slip past typeof, but
+  // typeof NaN === 'number', so a plain type check is enough for these tests.
+  if (typeof a !== "number" || typeof b !== "number") {
+    return "invalid input";
+  }
+
+  // TERNARY: one expression picks the message or the quotient. Past the guard,
+  // we know a and b are numbers, so the only special case left is b === 0.
+  return b === 0 ? "cannot divide by zero" : a / b;
 }
 
 // --- Tests (do not edit) ---
